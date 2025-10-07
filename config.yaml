@@ -1,0 +1,59 @@
+# Tunable thresholds and system settings
+general:
+  timezone: "Asia/Manila"
+  business_hours:
+    start_hour: 9      # inclusive local time
+    end_hour: 17       # exclusive local time
+  after_hours_warning_hour: 22  # 10 PM
+  alert_aggregation_window_sec: 60
+  alert_rate_limit_window_sec: 300   # 5 minutes
+  persistence_file: "processor_state.json"
+  graceful_shutdown_timeout_sec: 3
+
+performance:
+  queue_maxsize: 200000
+  # Target benchmark: >= 1000 events/sec on a single process
+  # Batch processing for aggregation flushing
+  aggregation_flush_interval_ms: 200
+
+thresholds:
+  temperature:
+    range_min_c: 18.0
+    range_max_c: 26.0
+    sudden_jump_delta_c: 5.0
+    sudden_jump_window_sec: 120
+    out_of_range_duration_sec: 600
+  humidity:
+    # Used for comfort index correlation
+    comfort_humidity_min: 30.0
+    comfort_humidity_max: 60.0
+  air_quality:
+    # Lower is worse (AQI-like)
+    poor_threshold: 120.0
+  motion:
+    stuck_no_motion_sec: 1800   # 30 minutes
+  noise_level:
+    # Example soft limit for info-level logging
+    info_threshold_db: 65.0
+
+correlation:
+  # If air quality is poor AND motion detected recently in same location -> escalate
+  motion_recent_window_sec: 120
+  comfort_index_warn_threshold: 27.0  # "feels like" temp in Celsius (simple approximation)
+
+generator:
+  num_floors: 5
+  rooms_per_floor: 6
+  sensors_per_room:
+    temperature: true
+    humidity: true
+    motion: true
+    air_quality: true
+    noise_level: true
+  base_rate_events_per_sec: 2000  # generator target; processor should handle >= 1000/s
+  spike_probability: 0.001        # chance to introduce sudden spikes (per event emitted)
+  failure_probability: 0.0005     # chance to simulate sensor disconnect/reconnect events
+  duration_sec: 20                # default run duration for generator if run standalone
+
+logging:
+  level: "INFO"   # DEBUG, INFO, WARNING, ERROR

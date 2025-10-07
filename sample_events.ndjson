@@ -1,0 +1,5 @@
+{"sensor_id":"temp_conf_f03","sensor_type":"temperature","value":27.1,"timestamp":1696234567890,"location":{"floor":3,"room":"conference_a"}}
+{"sensor_id":"mot_conf_f03","sensor_type":"motion","value":1,"timestamp":1696234568890,"location":{"floor":3,"room":"conference_a"}}
+{"sensor_id":"air_conf_f03","sensor_type":"air_quality","value":140,"timestamp":1696234569890,"location":{"floor":3,"room":"conference_a"}}
+{"sensor_id":"hum_conf_f03","sensor_type":"humidity","value":65,"timestamp":1696234570890,"location":{"floor":3,"room":"conference_a"}}
+{"sensor_id":"bad_json", "sensor_type":"temperature", "value": "oops"}
